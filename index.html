@@ -1,603 +1,409 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CapCut Ultra Studio</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0; padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      user-select: none;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapCut Ultra Stüdyosu</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0; padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            user-select: none;
+        }
 
-    body {
-      background: linear-gradient(135deg, #090a0f 0%, #121526 50%, #050608 100%);
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
+        body {
+            background: linear-gradient(135deg, #0f0c20, #15102a);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
 
-    /* Top Bar */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: rgba(18, 20, 32, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      z-index: 20;
-    }
+        /* Üst Çubuk */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(18, 18, 24, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 10;
+        }
 
-    .top-bar h1 {
-      font-size: 16px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #00f2fe, #4facfe, #00c6ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+        .header-title {
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .export-btn {
-      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-      color: #000;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 12px;
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
-      cursor: pointer;
-    }
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
 
-    /* Quality Bar */
-    .quality-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      background: rgba(10, 11, 18, 0.9);
-      padding: 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 11px;
-      color: #888;
-    }
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-    .quality-btn {
-      background: #181a26;
-      border: 1px solid #2a2e42;
-      color: #aaa;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 10px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+        .btn-export-main {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            box-shadow: 0 4px 12px rgba(0, 198, 255, 0.3);
+        }
 
-    .quality-btn.active {
-      background: #00f2fe;
-      color: #000;
-      border-color: #00f2fe;
-    }
+        /* Önizleme Alanı */
+        .preview-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+        }
 
-    /* Video Player Viewport */
-    .preview-container {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: radial-gradient(circle at center, rgba(30, 35, 60, 0.4) 0%, rgba(5, 6, 10, 0.9) 100%);
-      position: relative;
-      overflow: hidden;
-      margin: 10px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-    }
+        .video-box {
+            width: 85%;
+            max-width: 380px;
+            aspect-ratio: 9/16;
+            background: #111;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
 
-    .video-wrapper {
-      position: relative;
-      max-width: 100%;
-      max-height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+        .watermark {
+            position: absolute;
+            top: 15px; right: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 1px;
+        }
 
-    video {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 12px;
-      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    }
+        .project-placeholder {
+            text-align: center;
+            color: #666;
+        }
 
-    .subtitle-overlay {
-      position: absolute;
-      bottom: 10%;
-      left: 5%;
-      right: 5%;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffeb3b;
-      text-shadow: 2px 2px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000, 0px 3px 6px rgba(0,0,0,0.9);
-      pointer-events: none;
-      z-index: 15;
-      text-transform: uppercase;
-    }
+        .project-placeholder i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
 
-    .upload-placeholder {
-      text-align: center;
-      color: #888;
-    }
+        /* Zaman Çizgisi (Timeline) */
+        .timeline-container {
+            height: 180px;
+            background: #121218;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
 
-    .upload-btn {
-      background: linear-gradient(135deg, #1f2338 0%, #141724 100%);
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 14px;
-      border: 1px solid #333956;
-      margin-top: 10px;
-      display: inline-block;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-    }
+        .timeline-tools {
+            display: flex;
+            gap: 15px;
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            overflow-x: auto;
+        }
 
-    .media-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      padding: 8px;
-      background: rgba(15, 17, 26, 0.8);
-    }
+        .tool-btn {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            min-width: 50px;
+            cursor: pointer;
+        }
 
-    .control-btn {
-      background: none;
-      border: none;
-      color: #eee;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+        .tool-btn.active, .tool-btn:hover {
+            color: #00c6ff;
+        }
 
-    .timeline-section {
-      background-color: #10121a;
-      padding: 8px 16px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
+        .tracks-area {
+            flex: 1;
+            padding: 10px;
+            position: relative;
+            overflow-y: auto;
+        }
 
-    .time-display {
-      font-size: 10px;
-      color: #777;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      font-family: monospace;
-    }
+        .track {
+            height: 40px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
 
-    .range-slider {
-      width: 100%;
-      accent-color: #00f2fe;
-    }
+        .clip {
+            height: 30px;
+            background: linear-gradient(90deg, #2b5876, #4e4376);
+            border-radius: 4px;
+            width: 70%;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            font-size: 11px;
+            color: #ddd;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
 
-    .panel {
-      display: none;
-      background-color: #0d0e14;
-      padding: 12px;
-      height: 125px;
-      overflow-x: auto;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
+        /* Dışa Aktar Modal Kapağı */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 100;
+        }
 
-    .panel.active {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
+        .modal-content {
+            width: 100%;
+            max-width: 500px;
+            background: #1a1a24;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            animation: slideUp 0.3s ease-out;
+        }
 
-    .card-item {
-      min-width: 80px;
-      height: 80px;
-      background: linear-gradient(145deg, #181b29 0%, #11131d 100%);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-size: 10px;
-      font-weight: 600;
-      border: 1px solid #23273c;
-      text-align: center;
-      padding: 6px;
-      color: #ccc;
-      cursor: pointer;
-    }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
 
-    .card-item:active {
-      border-color: #00f2fe;
-      color: #00f2fe;
-    }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
 
-    .text-input-container {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 100%;
-    }
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
 
-    .text-input-container input {
-      background-color: #161824;
-      border: 1px solid #2a2e45;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      outline: none;
-      font-size: 13px;
-    }
+        .file-size-badge {
+            background: rgba(0, 242, 254, 0.15);
+            color: #00f2fe;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
 
-    .tool-tabs {
-      display: flex;
-      justify-content: space-around;
-      background-color: #07080b;
-      padding: 8px 0 12px 0;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
+        .export-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-    .tab-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      color: #666;
-      font-size: 9px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+        .btn-download-direct {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
 
-    .tab-item.active {
-      color: #00f2fe;
-    }
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
 
-    /* Modal / Export Menu */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(10px);
-      z-index: 100;
-      justify-content: center;
-      align-items: flex-end;
-    }
+        .btn-social {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
 
-    .modal-content {
-      background: #121522;
-      border-top: 1px solid #2a2e45;
-      width: 100%;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 20px;
-      animation: slideUp 0.3s ease-out;
-    }
+        .btn-tiktok { background: #000000; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-youtube { background: #ff0000; }
+        .btn-facebook { background: #1877f2; }
 
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-
-    .modal-header h2 {
-      font-size: 16px;
-      color: #fff;
-    }
-
-    .size-badge {
-      background: #00f2fe;
-      color: #000;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .share-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 15px;
-    }
-
-    .share-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px;
-      border-radius: 12px;
-      border: none;
-      font-weight: bold;
-      font-size: 13px;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .btn-save { background: linear-gradient(135deg, #22c55e, #16a34a); grid-column: span 2; }
-    .btn-tiktok { background: #000; border: 1px solid #333; }
-    .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-    .btn-youtube { background: #ff0000; }
-    .btn-facebook { background: #1877f2; }
-
-    /* Animations & Filters */
-    .trans-smooth-zoom { animation: smoothZoom 0.6s ease-in-out; }
-    .trans-flip3d { animation: flip3D 0.7s ease-in-out; }
-    .trans-blur-fade { animation: blurFade 0.6s ease; }
-    .trans-slide-in { animation: slideIn 0.5s ease; }
-    .trans-flash { animation: flashEffect 0.4s ease; }
-    .trans-shake { animation: shakeEffect 0.5s ease; }
-
-    @keyframes smoothZoom { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
-    @keyframes flip3D { 0% { transform: rotateY(0deg); } 50% { transform: rotateY(90deg); } 100% { transform: rotateY(0deg); } }
-    @keyframes blurFade { 0% { opacity: 1; filter: blur(0px); } 50% { opacity: 0.2; filter: blur(10px); } 100% { opacity: 1; filter: blur(0px); } }
-    @keyframes slideIn { 0% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
-    @keyframes flashEffect { 0% { filter: brightness(1); } 50% { filter: brightness(3); } 100% { filter: brightness(1); } }
-    @keyframes shakeEffect { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-8px, 5px); } 40% { transform: translate(8px, -5px); } 60% { transform: translate(-5px, 3px); } 80% { transform: translate(5px, -3px); } }
-
-    .filter-cinematic { filter: contrast(120%) saturate(130%) brightness(95%); }
-    .filter-vibrant { filter: saturate(200%) contrast(110%); }
-    .filter-dark-mood { filter: brightness(70%) contrast(150%) hue-rotate(190deg); }
-    .filter-vintage { filter: sepia(50%) contrast(110%) brightness(90%); }
-    .filter-neon { filter: saturate(250%) hue-rotate(90deg) contrast(120%); }
-
-    input[type="file"] { display: none; }
-    canvas { display: none; }
-  </style>
+        .btn-close {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #888;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
 
-  <canvas id="renderCanvas"></canvas>
-
-  <div class="top-bar">
-    <h1>CAPCUT ULTRA</h1>
-    <button class="export-btn" onclick="processExport()">Dışa Aktar 📥</button>
-  </div>
-
-  <div class="quality-bar">
-    <span>Çözünürlük:</span>
-    <button class="quality-btn" onclick="setQuality('480p', this)">480p</button>
-    <button class="quality-btn" onclick="setQuality('720p', this)">720p</button>
-    <button class="quality-btn active" onclick="setQuality('1080p', this)">1080p</button>
-    <button class="quality-btn" onclick="setQuality('4k', this)">4K Ultra</button>
-  </div>
-
-  <div class="preview-container">
-    <div class="video-wrapper">
-      <video id="mainVideo" playsinline></video>
-      <div class="subtitle-overlay" id="subtitleOverlay"></div>
+    <!-- Üst Bar -->
+    <div class="top-bar">
+        <div class="header-title">CapCut Fake 1.0</div>
+        <div class="action-btns">
+            <button class="btn-icon">İptal</button>
+            <button class="btn-icon btn-export-main" onclick="openExportModal()">Dışa Aktar</button>
+        </div>
     </div>
-    <audio id="bgMusic"></audio>
 
-    <div class="upload-placeholder" id="uploadPlaceholder">
-      <p style="font-size: 13px; color: #888;">Projeye başlamak için bir video yükleyin</p>
-      <label for="videoInput" class="upload-btn">📁 Video Seç</label>
-      <input type="file" id="videoInput" accept="video/*" onchange="loadVideo(event)">
+    <!-- Önizleme Alanı -->
+    <div class="preview-area">
+        <div class="video-box">
+            <div class="watermark">CAPCUT</div>
+            <div class="project-placeholder">
+                <i>🎬</i>
+                <p>Proje Hazır</p>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <div class="media-controls">
-    <button class="control-btn" onclick="togglePlay()">⏯️ Oynat / Durdur</button>
-    <button class="control-btn" onclick="splitVideo()">✂️ Böl</button>
-  </div>
-
-  <div class="timeline-section">
-    <div class="time-display">
-      <span id="currentTime">00:00</span>
-      <span id="resolutionTag" style="color: #00f2fe;">1080p Full HD</span>
-      <span id="duration">00:00</span>
+    <!-- Zaman Çizgisi -->
+    <div class="timeline-container">
+        <div class="timeline-tools">
+            <button class="tool-btn active">✂️ Düzenle</button>
+            <button class="tool-btn">🎵 Ses</button>
+            <button class="tool-btn">🔤 Metin</button>
+            <button class="tool-btn">🎨 Filtre</button>
+            <button class="tool-btn">✨ Efektler</button>
+        </div>
+        <div class="tracks-area">
+            <div class="track">
+                <div class="clip">Video_01.mp4</div>
+            </div>
+            <div class="track">
+                <div class="clip" style="width: 50%; background: linear-gradient(90deg, #ff9966, #ff5e62);">Audio_Track.mp3</div>
+            </div>
+        </div>
     </div>
-    <input type="range" id="seekBar" class="range-slider" value="0" min="0" step="0.1" oninput="seekVideo()">
-  </div>
 
-  <!-- Panels -->
-  <div class="panel" id="panel-transitions">
-    <div class="card-item" onclick="applyTransition('')">🚫 Yok</div>
-    <div class="card-item" onclick="applyTransition('trans-smooth-zoom')">🔍 Zoom</div>
-    <div class="card-item" onclick="applyTransition('trans-flip3d')">🔄 3D Flip</div>
-    <div class="card-item" onclick="applyTransition('trans-blur-fade')">🌫️ Blur</div>
-    <div class="card-item" onclick="applyTransition('trans-slide-in')">↔️ Slide</div>
-    <div class="card-item" onclick="applyTransition('trans-flash')">⚡ Flaş</div>
-    <div class="card-item" onclick="applyTransition('trans-shake')">📳 Shake</div>
-  </div>
+    <!-- Dışa Aktarma Penceresi (Modal) -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Dışa Aktarma Hazır! 🎉</div>
+                <div class="file-size-badge">199.41 MB</div>
+            </div>
+            
+            <p style="font-size: 13px; color: #aaa; margin-bottom: 15px;">Videonuz paketlendi. İndirebilir veya aktarabilirsiniz:</p>
 
-  <div class="panel" id="panel-effects">
-    <div class="card-item" onclick="applyFilter('')">🚫 Normal</div>
-    <div class="card-item" onclick="applyFilter('filter-cinematic')">🎬 Sinematik</div>
-    <div class="card-item" onclick="applyFilter('filter-vibrant')">🎨 Canlı</div>
-    <div class="card-item" onclick="applyFilter('filter-dark-mood')">🖤 Dark</div>
-    <div class="card-item" onclick="applyFilter('filter-vintage')">📜 Vintage</div>
-    <div class="card-item" onclick="applyFilter('filter-neon')">💡 Neon</div>
-    <div class="card-item" onclick="applyFilter('grayscale(100%)')">⚫ S&B</div>
-  </div>
+            <div class="export-options">
+                <button class="btn-download-direct" onclick="downloadVideo()">
+                    💾 Doğrudan Telefona İndir
+                </button>
 
-  <div class="panel active" id="panel-text">
-    <div class="text-input-container">
-      <input type="text" id="subtitleInput" placeholder="Altyazı yazın..." oninput="updateSubtitles()">
+                <div class="social-grid">
+                    <button class="btn-social btn-tiktok" onclick="shareTikTok()">🎵 TikTok</button>
+                    <button class="btn-social btn-instagram" onclick="shareInstagram()">📷 Instagram</button>
+                    <button class="btn-social btn-youtube" onclick="shareYouTube()">▶️ YouTube</button>
+                    <button class="btn-social btn-facebook" onclick="shareFacebook()">📘 Facebook</button>
+                </div>
+            </div>
+
+            <button class="btn-close" onclick="closeExportModal()">Kapat</button>
+        </div>
     </div>
-  </div>
 
-  <div class="panel" id="panel-music">
-    <label for="musicInput" class="upload-btn" style="margin:0; width:100%; text-align:center;">
-      🎵 Arka Plan Müziği Ekle
-    </label>
-    <input type="file" id="musicInput" accept="audio/*" onchange="loadMusic(event)">
-  </div>
+    <script>
+        function openExportModal() {
+            document.getElementById('exportModal').style.display = 'flex';
+        }
 
-  <div class="tool-tabs">
-    <div class="tab-item" onclick="switchPanel('transitions')"><span>🔀</span><span>GEÇİŞLER</span></div>
-    <div class="tab-item" onclick="switchPanel('effects')"><span>✨</span><span>EFEKTLER</span></div>
-    <div class="tab-item active" onclick="switchPanel('text')"><span>💬</span><span>ALTYAZI</span></div>
-    <div class="tab-item" onclick="switchPanel('music')"><span>🎵</span><span>MÜZİK</span></div>
-  </div>
+        function closeExportModal() {
+            document.getElementById('exportModal').style.display = 'none';
+        }
 
-  <!-- Modal -->
-  <div class="modal" id="exportModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="modalTitle">Video İşleniyor...</h2>
-        <span class="size-badge" id="fileSizeBadge">0.00 MB</span>
-      </div>
-      <p id="modalDesc" style="font-size: 12px; color: #aaa; margin-bottom: 12px;">Hazırlanıyor, lütfen bekleyin...</p>
-      
-      <div class="share-grid" id="shareGrid" style="display: none;">
-        <button class="share-btn btn-save" onclick="directDownload()">💾 Doğrudan Telefona İndir</button>
-        <button class="share-btn btn-tiktok" onclick="sharePlatform('TikTok')">🎵 TikTok</button>
-        <button class="share-btn btn-instagram" onclick="sharePlatform('Instagram')">📸 Instagram</button>
-        <button class="share-btn btn-youtube" onclick="sharePlatform('YouTube')">▶️ YouTube</button>
-        <button class="share-btn btn-facebook" onclick="sharePlatform('Facebook')">📘 Facebook</button>
-      </div>
+        function downloadVideo() {
+            // Örnek indirme tetiği
+            const a = document.createElement('a');
+            a.href = '#';
+            a.download = 'capcut_edit.mp4';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
 
-      <button onclick="closeModal()" style="width: 100%; background: transparent; border: none; color: #888; margin-top: 15px; padding: 10px;">Kapat</button>
-    </div>
-  </div>
+        // Sosyal Medya Yönlendirmeleri (Alert Kutusu Kaldırıldı)
+        function shareYouTube() {
+            downloadVideo();
+            window.location.href = "youtube://";
+            setTimeout(() => {
+                window.location.href = "https://www.youtube.com/upload";
+            }, 1000);
+        }
 
-  <script>
-    const video = document.getElementById('mainVideo');
-    const bgMusic = document.getElementById('bgMusic');
-    const seekBar = document.getElementById('seekBar');
-    const currentTimeText = document.getElementById('currentTime');
-    const durationText = document.getElementById('duration');
-    const placeholder = document.getElementById('uploadPlaceholder');
-    const subtitleOverlay = document.getElementById('subtitleOverlay');
-    const resolutionTag = document.getElementById('resolutionTag');
+        function shareTikTok() {
+            downloadVideo();
+            window.location.href = "snssdk1128://";
+            setTimeout(() => {
+                window.location.href = "https://www.tiktok.com/upload";
+            }, 1000);
+        }
 
-    let uploadedFile = null;
-    let base64VideoData = null;
-    let selectedFilter = '';
+        function shareInstagram() {
+            downloadVideo();
+            window.location.href = "instagram://camera";
+            setTimeout(() => {
+                window.location.href = "https://www.instagram.com/";
+            }, 1000);
+        }
 
-    function loadVideo(e) {
-      uploadedFile = e.target.files[0];
-      if (uploadedFile) {
-        video.src = URL.createObjectURL(uploadedFile);
-        placeholder.style.display = 'none';
-        video.onloadedmetadata = () => {
-          durationText.innerText = formatTime(video.duration);
-          seekBar.max = video.duration;
-        };
-      }
-    }
-
-    function loadMusic(e) {
-      if(e.target.files[0]) {
-        bgMusic.src = URL.createObjectURL(e.target.files[0]);
-        alert("Müzik başarıyla yüklendi!");
-      }
-    }
-
-    function togglePlay() {
-      if (video.paused) { video.play(); if(bgMusic.src) bgMusic.play(); } 
-      else { video.pause(); if(bgMusic.src) bgMusic.pause(); }
-    }
-
-    video.ontimeupdate = () => {
-      seekBar.value = video.currentTime;
-      currentTimeText.innerText = formatTime(video.currentTime);
-    };
-
-    function seekVideo() {
-      video.currentTime = seekBar.value;
-      if(bgMusic.src) bgMusic.currentTime = seekBar.value;
-    }
-
-    function setQuality(q, btn) {
-      document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      resolutionTag.innerText = q.toUpperCase();
-    }
-
-    function updateSubtitles() {
-      subtitleOverlay.innerText = document.getElementById('subtitleInput').value;
-    }
-
-    function applyTransition(cls) {
-      video.className = '';
-      if(cls) {
-        video.classList.add(cls);
-        setTimeout(() => video.classList.remove(cls), 700);
-      }
-    }
-
-    function applyFilter(cls) {
-      video.className = ''; video.style.filter = ''; selectedFilter = cls;
-      if (cls.startsWith('filter-')) video.classList.add(cls);
-      else if(cls) video.style.filter = cls;
-    }
-
-    function splitVideo() { alert("Video bölündü!"); }
-
-    function switchPanel(name) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-      document.getElementById(`panel-${name}`).classList.add('active');
-      event.currentTarget.classList.add('active');
-    }
-
-    /* DIRECT WEBVIEW BYPASS EXPORT SYSTEM */
-    function processExport() {
-      if (!uploadedFile) return alert("Lütfen önce bir video seçin!");
-
-      document.getElementById('exportModal').style.display = 'flex';
-      document.getElementById('shareGrid').style.display = 'none';
-      document.getElementById('modalTitle').innerText = "Video Hazırlanıyor...";
-
-      const reader = new FileReader();
-      reader.readAsDataURL(uploadedFile);
-      reader.onloadend = function() {
-        base64VideoData = reader.result;
-        const mb = (uploadedFile.size / (1024 * 1024)).toFixed(2);
-        
-        document.getElementById('fileSizeBadge').innerText = `${mb} MB`;
-        document.getElementById('modalTitle').innerText = "Dışa Aktarma Hazır! 🎉";
-        document.getElementById('modalDesc').innerText = "Videonuz paketlendi. İndirebilir veya aktarabilirsiniz:";
-        document.getElementById('shareGrid').style.display = 'grid';
-      };
-    }
-
-    function directDownload() {
-      if (!base64VideoData) return;
-      
-      // Android Download Trigger
-      const downloadLink = document.createElement("a");
-      downloadLink.href = base64VideoData;
-      downloadLink.download = `CapCut_Edit_${Date.now()}.mp4`;
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      document.body.removeChild(downloadLink);
-    }
-
-    function sharePlatform(platform) {
-      alert(`${platform} yönlendirmesi başlatılıyor. Dosyayı indirip yükleyebilirsiniz.`);
-      directDownload();
-    }
-
-    function closeModal() {
-      document.getElementById('exportModal').style.display = 'none';
-    }
-
-    function formatTime(s) {
-      let m = Math.floor(s / 60), sec = Math.floor(s % 60);
-      return `${m < 10 ? '0'+m : m}:${sec < 10 ? '0'+sec : sec}`;
-    }
-  </script>
+        function shareFacebook() {
+            downloadVideo();
+            window.location.href = "fb://";
+            setTimeout(() => {
+                window.location.href = "https://www.facebook.com/";
+            }, 1000);
+        }
+    </script>
 </body>
 </html>
