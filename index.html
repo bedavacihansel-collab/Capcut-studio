@@ -1,50 +1,268 @@
 
-<script>
-        const exportBtn = document.getElementById('exportBtn');
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapCut Studio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0; padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: #0f0c20;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* DÜZENLEME EKRANI */
+        #editorScreen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #121218;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #00f2fe;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-export-main {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+        }
+
+        .preview-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
+
+        .video-box {
+            width: 85%;
+            max-width: 380px;
+            aspect-ratio: 9/16;
+            background: #111;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #888;
+        }
+
+        .timeline-container {
+            height: 160px;
+            background: #121218;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ANA MENÜ EKRANI (İptale basınca açılan ekran) */
+        #homeScreen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background: #0b0914;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .new-project-btn {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,198,255,0.4);
+            cursor: pointer;
+        }
+
+        /* MODAL (PENCERE) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 100;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 500px;
+            background: #1a1a24;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 24px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .export-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .btn-social {
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-tiktok { background: #000; border: 1px solid #444; }
+        .btn-instagram { background: #c13584; }
+        .btn-youtube { background: #ff0000; }
+        .btn-close { background: #333; margin-top: 10px; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. DÜZENLEME EKRANI -->
+    <div id="editorScreen">
+        <div class="top-bar">
+            <div class="header-title">CapCut Fake 1.0</div>
+            <div class="action-btns">
+                <button class="btn-icon" id="cancelBtn">İptal</button>
+                <button class="btn-icon btn-export-main" id="exportBtn">Dışa Aktar</button>
+            </div>
+        </div>
+
+        <div class="preview-area">
+            <div class="video-box">
+                <p>🎬 Proje Hazır</p>
+            </div>
+        </div>
+
+        <div class="timeline-container">
+            <p style="color: #aaa; font-size: 13px;">✂️ Video_01.mp4</p>
+            <p style="color: #ff5e62; font-size: 13px;">🎵 Audio_Track.mp3</p>
+        </div>
+    </div>
+
+    <!-- 2. ANA MENÜ EKRANI (İptale Basınca Görünen) -->
+    <div id="homeScreen">
+        <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">CapCut Studio</h1>
+        <p style="color: #888; font-size: 14px;">Proje iptal edildi veya düzenleme kapatıldı.</p>
+        <button class="new-project-btn" id="newProjectBtn">+ Yeni Proje Başlat</button>
+    </div>
+
+    <!-- DIŞA AKTARMA PENCERESİ -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 5px;">Dışa Aktarma Hazır! 🎉</h3>
+            <p style="font-size: 13px; color: #aaa;">Paylaşmak istediğiniz platformu seçin:</p>
+            
+            <div class="export-options">
+                <button class="btn-social btn-tiktok" id="tiktokBtn">🎵 TikTok ile Aç</button>
+                <button class="btn-social btn-instagram" id="instaBtn">📷 Instagram ile Aç</button>
+                <button class="btn-social btn-youtube" id="youtubeBtn">▶️ YouTube ile Aç</button>
+                <button class="btn-social btn-close" id="closeModalBtn">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const editorScreen = document.getElementById('editorScreen');
+        const homeScreen = document.getElementById('homeScreen');
+        
         const cancelBtn = document.getElementById('cancelBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const newProjectBtn = document.getElementById('newProjectBtn');
+        
         const exportModal = document.getElementById('exportModal');
         const closeModalBtn = document.getElementById('closeModalBtn');
-        
+
         const tiktokBtn = document.getElementById('tiktokBtn');
         const instaBtn = document.getElementById('instaBtn');
         const youtubeBtn = document.getElementById('youtubeBtn');
 
-        // Dışa Aktar butonuna basınca modalı aç
+        // İPTAL BUTONU: Düzenleme ekranını saklar, Ana Menüyü açar!
+        cancelBtn.onclick = function() {
+            editorScreen.style.display = 'none';
+            homeScreen.style.display = 'flex';
+        };
+
+        // YENİ PROJE BUTONU: Tekrar editör ekranına döndürür
+        newProjectBtn.onclick = function() {
+            homeScreen.style.display = 'none';
+            editorScreen.style.display = 'flex';
+        };
+
+        // DIŞA AKTAR
         exportBtn.onclick = function() {
             exportModal.style.display = 'flex';
         };
 
-        // Kapat / İptal butonları
         closeModalBtn.onclick = function() {
             exportModal.style.display = 'none';
         };
 
-        // İPTAL BUTONU: Artık uyarı vermek yerine direkt sayfadan çıkacak/geri gidecek
-        cancelBtn.onclick = function() {
-            window.history.back(); // Önceki sayfaya döner
-            // Eğer sayfa kapanmazsa aşağıdaki satırı da aktif edebilirsin:
-            // window.close(); 
-        };
-
-        // Sosyal medya yönlendirmeleri
+        // SOSYAL MEDYA BUTONLARI
         youtubeBtn.onclick = function() {
             window.location.href = "youtube://";
-            setTimeout(() => {
-                window.location.href = "https://www.youtube.com";
-            }, 1000);
+            setTimeout(() => { window.location.href = "https://www.youtube.com"; }, 1000);
         };
 
         tiktokBtn.onclick = function() {
             window.location.href = "snssdk1128://";
-            setTimeout(() => {
-                window.location.href = "https://www.tiktok.com";
-            }, 1000);
+            setTimeout(() => { window.location.href = "https://www.tiktok.com"; }, 1000);
         };
 
         instaBtn.onclick = function() {
             window.location.href = "instagram://camera";
-            setTimeout(() => {
-                window.location.href = "https://www.instagram.com";
-            }, 1000);
+            setTimeout(() => { window.location.href = "https://www.instagram.com"; }, 1000);
         };
-</script>
+    </script>
+</body>
+                        </html>
