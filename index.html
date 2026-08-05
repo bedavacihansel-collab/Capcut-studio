@@ -286,7 +286,8 @@
     <div class="top-bar">
         <div class="header-title">CapCut Fake 1.0</div>
         <div class="action-btns">
-            <button class="btn-icon">İptal</button>
+            <!-- İptal butonuna basınca geriye/sayfadan çıkışa yönlendirir -->
+            <button class="btn-icon" onclick="handleCancel()">İptal</button>
             <button class="btn-icon btn-export-main" onclick="openExportModal()">Dışa Aktar</button>
         </div>
     </div>
@@ -346,6 +347,15 @@
     </div>
 
     <script>
+        function handleCancel() {
+            // İptale basınca tarayıcı geçmişinde bir geri gider veya pencereyi kapatmaya çalışır
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "about:blank";
+            }
+        }
+
         function openExportModal() {
             document.getElementById('exportModal').style.display = 'flex';
         }
