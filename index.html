@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CapCut Ultra Stüdyosu</title>
+    <title>CapCut Fake</title>
     <style>
         * {
             box-sizing: border-box;
-            margin: 0; padding: 0;
+            margin: 0;
+            padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             user-select: none;
         }
 
         body {
-            background: linear-gradient(135deg, #0f0c20, #15102a);
+            background: #0f0c20;
             color: #ffffff;
             display: flex;
             flex-direction: column;
@@ -27,18 +28,14 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px 16px;
-            background: rgba(18, 18, 24, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 10;
+            background: #121218;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .header-title {
             font-size: 16px;
             font-weight: 700;
-            background: linear-gradient(90deg, #00f2fe, #4facfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #00f2fe;
         }
 
         .action-btns {
@@ -55,12 +52,10 @@
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .btn-export-main {
             background: linear-gradient(90deg, #00c6ff, #0072ff);
-            box-shadow: 0 4px 12px rgba(0, 198, 255, 0.3);
         }
 
         .preview-area {
@@ -68,9 +63,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            position: relative;
             background: #000;
-            overflow: hidden;
         }
 
         .video-box {
@@ -79,104 +72,25 @@
             aspect-ratio: 9/16;
             background: #111;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            position: relative;
-            overflow: hidden;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .watermark {
-            position: absolute;
-            top: 15px; right: 15px;
-            font-size: 12px;
-            font-weight: bold;
-            color: rgba(255,255,255,0.4);
-            letter-spacing: 1px;
-        }
-
-        .project-placeholder {
-            text-align: center;
             color: #666;
         }
 
-        .project-placeholder i {
-            font-size: 40px;
-            margin-bottom: 10px;
-            display: block;
-        }
-
         .timeline-container {
-            height: 180px;
+            height: 160px;
             background: #121218;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .timeline-tools {
-            display: flex;
-            gap: 15px;
-            padding: 10px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            overflow-x: auto;
-        }
-
-        .tool-btn {
-            background: transparent;
-            border: none;
-            color: #aaa;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            font-size: 11px;
-            min-width: 50px;
-            cursor: pointer;
-        }
-
-        .tool-btn.active, .tool-btn:hover {
-            color: #00c6ff;
-        }
-
-        .tracks-area {
-            flex: 1;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding: 10px;
-            position: relative;
-            overflow-y: auto;
-        }
-
-        .track {
-            height: 40px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 6px;
-            margin-bottom: 8px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            padding: 0 10px;
-        }
-
-        .clip {
-            height: 30px;
-            background: linear-gradient(90deg, #2b5876, #4e4376);
-            border-radius: 4px;
-            width: 70%;
-            display: flex;
-            align-items: center;
-            padding: 0 8px;
-            font-size: 11px;
-            color: #ddd;
-            border: 1px solid rgba(255,255,255,0.2);
         }
 
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
             display: none;
             justify-content: center;
             align-items: flex-end;
@@ -190,95 +104,31 @@
             border-top-left-radius: 20px;
             border-top-right-radius: 20px;
             padding: 24px;
-            box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
-            border-top: 1px solid rgba(255,255,255,0.1);
-            animation: slideUp 0.3s ease-out;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .modal-title {
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        .file-size-badge {
-            background: rgba(0, 242, 254, 0.15);
-            color: #00f2fe;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
+            border-top: 1px solid rgba(255,255,255,0.2);
         }
 
         .export-options {
             display: flex;
             flex-direction: column;
             gap: 12px;
-        }
-
-        .btn-download-direct {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(90deg, #11998e, #38ef7d);
-            border: none;
-            border-radius: 12px;
-            color: #000;
-            font-weight: 700;
-            font-size: 15px;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .social-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 10px;
+            margin-top: 15px;
         }
 
         .btn-social {
-            padding: 12px;
+            padding: 14px;
             border: none;
             border-radius: 10px;
             color: white;
             font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-tiktok { background: #000000; border: 1px solid rgba(255,255,255,0.2); }
-        .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .btn-youtube { background: #ff0000; }
-        .btn-facebook { background: #1877f2; }
-
-        .btn-close {
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: #888;
-            padding: 12px;
-            margin-top: 15px;
             font-size: 14px;
             cursor: pointer;
+            text-align: center;
         }
+
+        .btn-tiktok { background: #000; border: 1px solid #444; }
+        .btn-instagram { background: #c13584; }
+        .btn-youtube { background: #ff0000; }
+        .btn-close { background: #333; margin-top: 10px; width: 100%; }
     </style>
 </head>
 <body>
@@ -286,115 +136,82 @@
     <div class="top-bar">
         <div class="header-title">CapCut Fake 1.0</div>
         <div class="action-btns">
-            <!-- İptal butonuna basınca geriye/sayfadan çıkışa yönlendirir -->
-            <button class="btn-icon" onclick="handleCancel()">İptal</button>
-            <button class="btn-icon btn-export-main" onclick="openExportModal()">Dışa Aktar</button>
+            <button class="btn-icon" id="cancelBtn">İptal</button>
+            <button class="btn-icon btn-export-main" id="exportBtn">Dışa Aktar</button>
         </div>
     </div>
 
     <div class="preview-area">
         <div class="video-box">
-            <div class="watermark">CAPCUT</div>
-            <div class="project-placeholder">
-                <i>🎬</i>
-                <p>Proje Hazır</p>
-            </div>
+            <p>🎬 Proje Hazır</p>
         </div>
     </div>
 
     <div class="timeline-container">
-        <div class="timeline-tools">
-            <button class="tool-btn active">✂️ Düzenle</button>
-            <button class="tool-btn">🎵 Ses</button>
-            <button class="tool-btn">🔤 Metin</button>
-            <button class="tool-btn">🎨 Filtre</button>
-            <button class="tool-btn">✨ Efektler</button>
-        </div>
-        <div class="tracks-area">
-            <div class="track">
-                <div class="clip">Video_01.mp4</div>
-            </div>
-            <div class="track">
-                <div class="clip" style="width: 50%; background: linear-gradient(90deg, #ff9966, #ff5e62);">Audio_Track.mp3</div>
-            </div>
-        </div>
+        <p style="color: #888; font-size: 12px;">Zaman Çizelgesi Aktif</p>
     </div>
 
+    <!-- Modal -->
     <div class="modal-overlay" id="exportModal">
         <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">Dışa Aktarma Hazır! 🎉</div>
-                <div class="file-size-badge">199.41 MB</div>
-            </div>
+            <h3 style="margin-bottom: 5px;">Dışa Aktarma Hazır! 🎉</h3>
+            <p style="font-size: 13px; color: #aaa;">Paylaşmak istediğiniz platformu seçin:</p>
             
-            <p style="font-size: 13px; color: #aaa; margin-bottom: 15px;">Videonuz paketlendi. İndirebilir veya aktarabilirsiniz:</p>
-
             <div class="export-options">
-                <button class="btn-download-direct" onclick="downloadVideo()">
-                    💾 Doğrudan Telefona İndir
-                </button>
-
-                <div class="social-grid">
-                    <button class="btn-social btn-tiktok" onclick="shareTikTok()">🎵 TikTok</button>
-                    <button class="btn-social btn-instagram" onclick="shareInstagram()">📷 Instagram</button>
-                    <button class="btn-social btn-youtube" onclick="shareYouTube()">▶️ YouTube</button>
-                    <button class="btn-social btn-facebook" onclick="shareFacebook()">📘 Facebook</button>
-                </div>
+                <button class="btn-social btn-tiktok" id="tiktokBtn">🎵 TikTok ile Aç</button>
+                <button class="btn-social btn-instagram" id="instaBtn">📷 Instagram ile Aç</button>
+                <button class="btn-social btn-youtube" id="youtubeBtn">▶️ YouTube ile Aç</button>
+                <button class="btn-social btn-close" id="closeModalBtn">Kapat</button>
             </div>
-
-            <button class="btn-close" onclick="closeExportModal()">Kapat</button>
         </div>
     </div>
 
     <script>
-        function handleCancel() {
-            // İptale basınca tarayıcı geçmişinde bir geri gider veya pencereyi kapatmaya çalışır
-            if (window.history.length > 1) {
-                window.history.back();
-            } else {
-                window.location.href = "about:blank";
-            }
-        }
+        // Buton elementlerini güvenli bir şekilde seçiyoruz
+        const exportBtn = document.getElementById('exportBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const exportModal = document.getElementById('exportModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        const tiktokBtn = document.getElementById('tiktokBtn');
+        const instaBtn = document.getElementById('instaBtn');
+        const youtubeBtn = document.getElementById('youtubeBtn');
 
-        function openExportModal() {
-            document.getElementById('exportModal').style.display = 'flex';
-        }
+        // Dışa Aktar butonuna basınca modalı aç
+        exportBtn.onclick = function() {
+            exportModal.style.display = 'flex';
+        };
 
-        function closeExportModal() {
-            document.getElementById('exportModal').style.display = 'none';
-        }
+        // Kapat / İptal butonları
+        closeModalBtn.onclick = function() {
+            exportModal.style.display = 'none';
+        };
 
-        function downloadVideo() {
-            // İndirme tetikleyicisi temizlendi
-        }
+        cancelBtn.onclick = function() {
+            alert("İşlem iptal edildi.");
+        };
 
-        function shareYouTube() {
+        // Sosyal medya yönlendirmeleri
+        youtubeBtn.onclick = function() {
             window.location.href = "youtube://";
             setTimeout(() => {
-                window.location.href = "https://www.youtube.com/upload";
+                window.location.href = "https://www.youtube.com";
             }, 1000);
-        }
+        };
 
-        function shareTikTok() {
+        tiktokBtn.onclick = function() {
             window.location.href = "snssdk1128://";
             setTimeout(() => {
-                window.location.href = "https://www.tiktok.com/upload";
+                window.location.href = "https://www.tiktok.com";
             }, 1000);
-        }
+        };
 
-        function shareInstagram() {
+        instaBtn.onclick = function() {
             window.location.href = "instagram://camera";
             setTimeout(() => {
-                window.location.href = "https://www.instagram.com/";
+                window.location.href = "https://www.instagram.com";
             }, 1000);
-        }
-
-        function shareFacebook() {
-            window.location.href = "fb://";
-            setTimeout(() => {
-                window.location.href = "https://www.facebook.com/";
-            }, 1000);
-        }
+        };
     </script>
 </body>
 </html>
